@@ -1,4 +1,4 @@
-# Projeto de teste: Docker para ambiente PHP
+# Ambiente PHP completo com Docker
 
 Ambiente de desenvolvimento PHP completo com Docker: PHP-FPM, Nginx e MySQL
 subindo com um comando, sem instalar PHP ou MySQL na máquina.

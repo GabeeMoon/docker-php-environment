@@ -1,0 +1,24 @@
+name: docker
+on: [push, pull_request]
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate structure
+        run: python3 bin/validar-ambiente.py
+      - name: Build and start environment
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+      - name: Wait for healthcheck
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs

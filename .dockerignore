@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+vendor
+node_modules
+*.log
+saida-execucao.txt
+imagem-post.png
+POST.md
